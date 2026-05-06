@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W Majowym Blasku Klasyki i Rozrywki</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #c9939a;
+    --blush: #e8c4c4;
+    --petal: #f5e6e6;
+    --sky: #b8d0e0;
+    --ice: #d4e8f0;
+    --pearl: #faf4f4;
+    --deep: #3a2a2e;
+    --film: #1a1a1a;
+    --gold: #c8a882;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--pearl);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px 40px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(201,147,154,0.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 70%, rgba(184,208,224,0.3) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, rgba(245,230,230,0.5) 0%, transparent 70%),
+      linear-gradient(160deg, #fdf0f0 0%, #f0f6fa 50%, #faf4f4 100%);
+    z-index: 0;
+  }
+
+  /* Film strip decorations */
+  .filmstrip {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    opacity: 0.12;
+    z-index: 0;
+  }
+  .filmstrip.left { left: -18px; top: 0; bottom: 0; justify-content: center; }
+  .filmstrip.right { right: -18px; top: 0; bottom: 0; justify-content: center; }
+  .filmstrip-track {
+    width: 48px;
+    height: 28px;
+    background: var(--deep);
+    border-radius: 3px;
+    border: 2px solid var(--deep);
+    position: relative;
+  }
+  .filmstrip-track::before,
+  .filmstrip-track::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 6px;
+    background: var(--pearl);
+    border-radius: 1px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .filmstrip-track::before { left: 4px; }
+  .filmstrip-track::after { right: 4px; }
+
+  .petals-decoration {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .petal-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+  .petal-circle:nth-child(1) { width: 400px; height: 400px; background: var(--rose); top: -100px; left: -100px; }
+  .petal-circle:nth-child(2) { width: 300px; height: 300px; background: var(--sky); bottom: -80px; right: -80px; }
+  .petal-circle:nth-child(3) { width: 200px; height: 200px; background: var(--gold); top: 40%; left: 60%; }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 720px;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 24px;
+  }
+
+  .concert-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 7vw, 72px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--deep);
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+
+  .concert-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .concert-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(14px, 2.5vw, 18px);
+    font-weight: 300;
+    font-style: italic;
+    color: #7a6065;
+    margin-bottom: 40px;
+    letter-spacing: 0.5px;
+  }
+
+  /* COUNTDOWN */
+  .countdown-wrapper {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(201,147,154,0.2);
+    border-radius: 20px;
+    padding: 32px 40px;
+    margin-bottom: 48px;
+    box-shadow: 0 8px 40px rgba(58,42,46,0.06);
+    animation: fadeUp 1.2s 0.3s ease both;
+  }
+
+  .countdown-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  .countdown {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .countdown-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 72px;
+  }
+
+  .countdown-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 8vw, 72px);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--deep);
+    min-width: 80px;
+    text-align: center;
+  }
+
+  .countdown-sep {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 8vw, 72px);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--rose);
+    opacity: 0.5;
+    margin-top: -2px;
+    padding: 0 2px;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0; }
+  }
+
+  .countdown-sublabel {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #a08085;
+    margin-top: 6px;
+    font-weight: 400;
+  }
+
+  .concert-over {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  /* EVENT INFO */
+  .event-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 12px;
+    animation: fadeUp 1.2s 0.5s ease both;
+  }
+
+  .info-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(201,147,154,0.15);
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-size: 13px;
+    color: var(--deep);
+    letter-spacing: 0.3px;
+  }
+
+  .info-pill .icon {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 60px auto;
+    max-width: 500px;
+    padding: 0 20px;
+  }
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--rose), transparent); opacity: 0.4; }
+  .divider-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); opacity: 0.5; }
+
+  /* ARTISTS */
+  .section {
+    padding: 0 20px 60px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 300;
+    text-align: center;
+    color: var(--deep);
+    margin-bottom: 40px;
+    letter-spacing: 0.5px;
+  }
+
+  .artists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+
+  .artist-card {
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(201,147,154,0.15);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .artist-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(201,147,154,0.15);
+  }
+
+  .artist-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+
+  .artist-card:nth-child(1) .artist-icon { background: linear-gradient(135deg, #f5e6e6, #e8c4c4); }
+  .artist-card:nth-child(2) .artist-icon { background: linear-gradient(135deg, #d4e8f0, #b8d0e0); }
+  .artist-card:nth-child(3) .artist-icon { background: linear-gradient(135deg, #ede8d4, #d4c8a8); }
+
+  .artist-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--deep);
+    margin-bottom: 4px;
+  }
+
+  .artist-role {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 400;
+  }
+
+  /* VIDEOS */
+  .videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .video-wrapper {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(58,42,46,0.1);
+    transition: transform 0.3s ease;
+    aspect-ratio: 16/9;
+    background: var(--film);
+  }
+
+  .video-wrapper:hover { transform: scale(1.02); }
+
+  .video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  .video-section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+    text-align: center;
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+
+  /* TICKETS */
+  .tickets-section {
+    background: linear-gradient(135deg, rgba(201,147,154,0.08) 0%, rgba(184,208,224,0.1) 100%);
+    border: 1px solid rgba(201,147,154,0.2);
+    border-radius: 24px;
+    padding: 48px 32px;
+    text-align: center;
+    margin: 0 20px 60px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tickets-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--deep);
+    margin-bottom: 12px;
+  }
+
+  .tickets-desc {
+    font-size: 14px;
+    color: #7a6065;
+    margin-bottom: 32px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--rose), #b57a82);
+    color: white;
+    text-decoration: none;
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(201,147,154,0.3);
+    margin-bottom: 20px;
+    display: block;
+    max-width: 320px;
+    margin: 0 auto 16px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,147,154,0.4);
+  }
+
+  .ticket-or {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #a08085;
+    margin: 16px 0;
+  }
+
+  .phone-reservation {
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(201,147,154,0.15);
+    border-radius: 12px;
+    padding: 20px 28px;
+    display: inline-block;
+    max-width: 340px;
+    width: 100%;
+  }
+
+  .phone-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+
+  .phone-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--deep);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 4px;
+    transition: color 0.2s;
+  }
+
+  .phone-number:hover { color: var(--rose); }
+
+  .phone-note {
+    font-size: 11px;
+    color: #a08085;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(201,147,154,0.15);
+    padding: 32px 20px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--rose);
+    opacity: 0.7;
+    letter-spacing: 1px;
+  }
+
+  .footer-address {
+    font-size: 12px;
+    color: #a08085;
+    margin-top: 8px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* Scroll fade-in */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 480px) {
+    .countdown-wrapper { padding: 24px 20px; }
+    .countdown-unit { min-width: 56px; }
+    .tickets-section { margin: 0 12px 60px; padding: 36px 20px; }
+    .filmstrip { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="petals-decoration">
+    <div class="petal-circle"></div>
+    <div class="petal-circle"></div>
+    <div class="petal-circle"></div>
+  </div>
+
+  <!-- Film strips -->
+  <div class="filmstrip left">
+    <div class="filmstrip-track"></div><div class="filmstrip-track"></div>
+    <div class="filmstrip-track"></div><div class="filmstrip-track"></div>
+    <div class="filmstrip-track"></div><div class="filmstrip-track"></div>
+    <div class="filmstrip-track"></div><div class="filmstrip-track"></div>
+    <div class="filmstrip-track"></div><div class="filmstrip-track"></div>
+    <div class="filmstrip-track"></div><div class="filmstrip-track"></div>
+  </div>
+  <div class="filmstrip right">
+    <div class="filmstrip-track"></div><div class="filmstrip-track"></div>
+    <div class="filmstrip-track"></div><div class="filmstrip-track"></div>
+    <div class="filmstrip-track"></div><div class="filmstrip-track"></div>
+    <div class="filmstrip-track"></div><div class="filmstrip-track"></div>
+    <div class="filmstrip-track"></div><div class="filmstrip-track"></div>
+    <div class="filmstrip-track"></div><div class="filmstrip-track"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="eyebrow">Koncert wyjątkowy</p>
+    <h1 class="concert-title">W <em>Majowym</em> Blasku<br>Klasyki i Rozrywki</h1>
+    <p class="concert-subtitle">Najpiękniejsze melodie filmowe świata</p>
+
+    <div class="countdown-wrapper">
+      <p class="countdown-label">Odliczanie do koncertu</p>
+      <div class="countdown" id="countdown">
+        <div class="countdown-unit">
+          <span class="countdown-num" id="days">--</span>
+          <span class="countdown-sublabel">dni</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="hours">--</span>
+          <span class="countdown-sublabel">godzin</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="minutes">--</span>
+          <span class="countdown-sublabel">minut</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="seconds">--</span>
+          <span class="countdown-sublabel">sekund</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-info">
+      <div class="info-pill"><span class="icon">📅</span> 14 maja 2026, godz. 18:00</div>
+      <div class="info-pill"><span class="icon">📍</span> Śląski Teatr Impresaryjny, Ruda Śląska</div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTISTS -->
+<div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<section class="section fade-in">
+  <h2 class="section-title">Artyści wieczoru</h2>
+  <div class="artists-grid">
+    <div class="artist-card">
+      <div class="artist-icon">🎤</div>
+      <div class="artist-name">Joanna Wolańska</div>
+      <div class="artist-role">Sopran</div>
+    </div>
+    <div class="artist-card">
+      <div class="artist-icon">🎭</div>
+      <div class="artist-name">Maciej Bartczak</div>
+      <div class="artist-role">Baryton</div>
+    </div>
+    <div class="artist-card">
+      <div class="artist-icon">🎻</div>
+      <div class="artist-name">Kwartet Dynamo</div>
+      <div class="artist-role">Kwartet smyczkowy</div>
+    </div>
+  </div>
+</section>
+
+<!-- TELEDYSKI -->
+<div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<section class="section fade-in">
+  <h2 class="section-title">Teledyski</h2>
+  <p class="video-section-label">Posłuchaj przed koncertem</p>
+  <div class="videos-grid">
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube.com/embed/z1pYAHzWVMc" allowfullscreen loading="lazy" title="Teledysk 1"></iframe>
+    </div>
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube.com/embed/56pjlB7IMSA" allowfullscreen loading="lazy" title="Teledysk 2"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FRAGMENTY KONCERTÓW -->
+<div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<section class="section fade-in">
+  <h2 class="section-title">Fragmenty koncertów</h2>
+  <p class="video-section-label">Przedsmak wieczoru</p>
+  <div class="videos-grid">
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube.com/embed/fR8mOMGUSDQ" allowfullscreen loading="lazy" title="Fragment koncertu 1"></iframe>
+    </div>
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube.com/embed/LyoTghuF-sA" allowfullscreen loading="lazy" title="Fragment koncertu 2"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- BILETY -->
+<div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<div class="tickets-section fade-in">
+  <h2 class="tickets-title">Zarezerwuj miejsce</h2>
+  <p class="tickets-desc">
+    Nie przegap tego wyjątkowego wieczoru pełnego filmowych melodii.<br>
+    Wybierz wygodną formę zakupu biletu.
+  </p>
+  <a href="https://www.kupbilecik.pl/imprezy/198534/Ruda+%C5%9Al%C4%85ska/W+Majowym+Blasku+Klasyki+i+Rozrywki/" target="_blank" class="btn-primary">
+    🎟️ &nbsp; Kup bilet online
+  </a>
+  <p class="ticket-or">lub</p>
+  <div class="phone-reservation">
+    <p class="phone-label">Rezerwacja telefoniczna</p>
+    <a href="tel:513131179" class="phone-number">513 131 179</a>
+    <p class="phone-note">Płatność gotówką na miejscu<br>w dniu koncertu</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-logo">Agnieszka Mirek</p>
+  <p class="footer-address">
+    Śląski Teatr Impresaryjny im. Piotra Niedurnego<br>
+    ul. Piotra Niedurnego 69, Ruda Śląska<br>
+    14 maja 2026 · godz. 18:00
+  </p>
+</footer>
+
+<script>
+  // Countdown
+  const concertDate = new Date('2026-05-14T18:00:00');
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = concertDate - now;
+
+    if (diff <= 0) {
+      document.getElementById('countdown').innerHTML =
+        '<p class="concert-over">Koncert się rozpoczął! 🎶</p>';
+      return;
+    }
+
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById('days').textContent = String(d).padStart(2, '0');
+    document.getElementById('hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
